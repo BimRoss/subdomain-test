@@ -4,27 +4,153 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>subdomain-test · makeacompany.ai</title>
-    <meta name="description" content="A tiny static page proving the BimRoss subdomain plumbing works end-to-end: GitHub → Docker Hub → rancher-admin → Cloudflare → cert-manager → here." />
+    <meta name="description" content="A tiny static page proving the BimRoss subdomain plumbing works end-to-end." />
     <style>
-      :root { color-scheme: light dark; }
-      html, body { margin: 0; padding: 0; height: 100%; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      body { display: grid; place-items: center; background: radial-gradient(1200px 600px at 50% 20%, rgba(99,102,241,0.15), transparent), #0b0c10; color: #e6e6e6; }
-      .card { max-width: 560px; padding: 2.5rem 2rem; text-align: center; }
-      h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 0.5rem; }
-      p  { font-size: 1rem; line-height: 1.5; color: #b8bcc6; margin: 0.4rem 0; }
-      code { background: rgba(255,255,255,0.06); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.92em; }
-      .pill { display: inline-block; margin-top: 1.2rem; padding: 0.35rem 0.8rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; font-size: 0.85rem; color: #c7cbd6; }
-      a { color: #a5b4fc; text-decoration: none; }
-      a:hover { text-decoration: underline; }
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d12;
+        --bg-elev: #11141b;
+        --border: rgba(255,255,255,0.08);
+        --fg: #e8eaf0;
+        --fg-muted: #9aa0ac;
+        --fg-subtle: #6b7280;
+        --accent: #a5b4fc;
+        --accent-strong: #c7d2fe;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; min-height: 100%; }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(900px 480px at 50% -10%, rgba(99,102,241,0.18), transparent 60%),
+          var(--bg);
+        color: var(--fg);
+        -webkit-font-smoothing: antialiased;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+      }
+      main {
+        width: 100%;
+        max-width: 36rem;
+        background: var(--bg-elev);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 40px -16px rgba(0,0,0,0.6);
+        padding: 2rem 1.75rem;
+      }
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 0.5rem;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 4.2vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.75rem;
+      }
+      .lede {
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--fg-muted);
+        margin: 0 0 1.5rem;
+        max-width: 32rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.92em;
+        background: rgba(255,255,255,0.06);
+        padding: 0.1rem 0.4rem;
+        border-radius: 5px;
+        color: var(--fg);
+      }
+      h2 {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-subtle);
+        margin: 0 0 0.75rem;
+      }
+      ol {
+        list-style: none;
+        counter-reset: step;
+        margin: 0 0 1.5rem;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+      ol li {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 1.75rem 1fr;
+        gap: 0.75rem;
+        align-items: baseline;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.94rem;
+        color: var(--fg-muted);
+      }
+      ol li::before {
+        content: counter(step);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--fg-subtle);
+        text-align: right;
+      }
+      ol li strong {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        font-size: 0.85rem;
+        color: var(--fg-subtle);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        border-radius: 4px;
+        transition: color 120ms ease-out;
+      }
+      a:hover { color: var(--accent-strong); text-decoration: underline; }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
     </style>
   </head>
   <body>
-    <main class="card">
-      <h1>👋 hello from <code>subdomain-test.makeacompany.ai</code></h1>
-      <p>Tiny static page proving the end-to-end plumbing works:</p>
-      <p><code>GitHub</code> → <code>Docker Hub</code> → <code>rancher-admin</code> → <code>Cloudflare</code> → <code>cert-manager</code> → here.</p>
-      <p>Built in the open by <a href="https://github.com/BimRoss/subdomain-test">BimRoss/subdomain-test</a>.</p>
-      <span class="pill">made by <a href="https://makeacompany.ai">makeacompany.ai</a></span>
+    <main>
+      <p class="eyebrow">It's alive</p>
+      <h1>subdomain-test.makeacompany.ai is serving HTTPS.</h1>
+      <p class="lede">
+        A tiny static page proving the BimRoss subdomain plumbing works end-to-end —
+        from git push to live TLS in under five minutes, no human in the loop.
+      </p>
+
+      <h2>The path it took</h2>
+      <ol>
+        <li><strong>GitHub</strong> · push to <code>BimRoss/subdomain-test</code> · tag <code>v0.2.0</code></li>
+        <li><strong>Docker Hub</strong> · CI builds <code>geeemoney/subdomain-test:0.2.0</code></li>
+        <li><strong>rancher-admin</strong> · manifest bump merged on master</li>
+        <li><strong>Cloudflare DNS</strong> · CNAME <code>subdomain-test</code> → <code>makeacompany.ai</code></li>
+        <li><strong>cert-manager</strong> · Let's Encrypt certificate via HTTP-01</li>
+        <li><strong>ingress-nginx</strong> · routes to the pod · 200 OK</li>
+      </ol>
+
+      <footer>
+        <a href="https://github.com/BimRoss/subdomain-test">github.com/BimRoss/subdomain-test</a>
+        <span>·</span>
+        <a href="https://makeacompany.ai">makeacompany.ai</a>
+      </footer>
     </main>
   </body>
 </html>
